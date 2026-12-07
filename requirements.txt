@@ -1,0 +1,12 @@
+# Core
+pytest>=7.0
+pytest-cov>=4.0
+
+# Desktop GUI
+PyQt6>=6.5
+
+# Web
+Flask>=3.0
+
+# PostgreSQL (psycopg 3 — лучше на Windows, чем psycopg2)
+psycopg[binary]>=3.1

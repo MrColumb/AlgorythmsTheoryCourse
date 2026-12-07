@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Church Encoding Calculator</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>Калькулятор Чёрча</h1>
+        <p class="subtitle">Арифметика через λ-исчисление · Church Encoding</p>
+      </div>
+      <button id="themeToggle" class="btn theme-btn" type="button">🌙 Тёмная</button>
+    </header>
+
+    <main class="main">
+      <section class="card display-card">
+        <div id="expression" class="expression"></div>
+        <div id="display" class="display">0</div>
+        <div id="church" class="church">Church: λf. λx. x</div>
+      </section>
+
+      <section class="card pad">
+        <div class="grid">
+          <button class="btn clear" data-key="C">C</button>
+          <button class="btn clear" data-key="⌫">⌫</button>
+          <button class="btn op" data-key="pred">pred</button>
+          <button class="btn op" data-key="succ">succ</button>
+
+          <button class="btn" data-key="7">7</button>
+          <button class="btn" data-key="8">8</button>
+          <button class="btn" data-key="9">9</button>
+          <button class="btn op" data-key="/">/</button>
+
+          <button class="btn" data-key="4">4</button>
+          <button class="btn" data-key="5">5</button>
+          <button class="btn" data-key="6">6</button>
+          <button class="btn op" data-key="*">×</button>
+
+          <button class="btn" data-key="1">1</button>
+          <button class="btn" data-key="2">2</button>
+          <button class="btn" data-key="3">3</button>
+          <button class="btn op" data-key="-">−</button>
+
+          <button class="btn" data-key="0">0</button>
+          <button class="btn op" data-key="mod">mod</button>
+          <button class="btn op" data-key="+">+</button>
+          <button class="btn op" data-key="^">^</button>
+
+          <button class="btn op" data-key="Info">Info</button>
+          <button class="btn eq" data-key="=" style="grid-column: span 3">=</button>
+        </div>
+      </section>
+
+      <p id="status" class="status">Лимиты: n ≥ 0; деление/mod ≤ 200; степень b ≤ 12 при a&gt;1; ввод желательно ≤ 1000.</p>
+      <details class="limits">
+        <summary>Подробнее о лимитах</summary>
+        <ul>
+          <li>Только неотрицательные целые</li>
+          <li>Деление и mod: операнды не больше 200 (Z-комбинатор)</li>
+          <li>Степень a^b при a&gt;1: показатель b ≤ 12</li>
+          <li>Очень большие числа сильно замедляют Church-кодирование</li>
+        </ul>
+      </details>
+
+      <section class="card history-card">
+        <div class="history-header">
+          <h2>История</h2>
+          <div>
+            <button id="refreshHist" class="btn small">Обновить</button>
+            <button id="exportCsv" class="btn small">CSV</button>
+            <button id="clearHist" class="btn small clear">Очистить</button>
+          </div>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Операции через Church-числительные (λ-термы). Деление показывает остаток.</p>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

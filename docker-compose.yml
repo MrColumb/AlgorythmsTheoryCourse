@@ -1,0 +1,27 @@
+# Единая PostgreSQL для десктопа и веба
+# Запуск:  docker compose up -d
+# Стоп:    docker compose down
+# Логи:    docker compose logs -f db
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: church_calc_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: church
+      POSTGRES_PASSWORD: church_secret
+      POSTGRES_DB: church_calculator
+    ports:
+      - "5432:5432"
+    volumes:
+      - church_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U church -d church_calculator"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  church_pgdata:
