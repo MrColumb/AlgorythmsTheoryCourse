@@ -288,6 +288,7 @@ class CalculatorWindow(QMainWindow):
     def _build_menu(self):
         """Верхняя панель меню: Файл → Экспорт / Выход."""
         menubar = self.menuBar()
+        menubar.setNativeMenuBar(False) 
         file_menu = menubar.addMenu("Файл")
 
         export_action = QAction("Экспорт истории в CSV…", self)
