@@ -378,14 +378,14 @@ class CalculatorWindow(QMainWindow):
         # 4  5  6     -
         # 7  8  9     *
         # .  0  .     /
-        # Info  =  mod  .
+        # Info  =  mod  ^
         buttons = [
             ("C", 0, 0, "clearBtn"), ("⌫", 0, 1, "clearBtn"), ("pred", 0, 2, "opBtn"), ("succ", 0, 3, "opBtn"),
             ("1", 1, 0, None), ("2", 1, 1, None), ("3", 1, 2, None), ("+", 1, 3, "opBtn"),
             ("4", 2, 0, None), ("5", 2, 1, None), ("6", 2, 2, None), ("-", 2, 3, "opBtn"),
             ("7", 3, 0, None), ("8", 3, 1, None), ("9", 3, 2, None), ("*", 3, 3, "opBtn"),
             (None, 4, 0, None), ("0", 4, 1, None), (None, 4, 2, None), ("/", 4, 3, "opBtn"),
-            ("Info", 5, 0, "opBtn"), ("=", 5, 1, "eqBtn"), ("mod", 5, 2, "opBtn"), (None, 5, 3, None),
+            ("Info", 5, 0, "opBtn"), ("=", 5, 1, "eqBtn"), ("mod", 5, 2, "opBtn"), ("^", 5, 3, "opBtn"),
         ]
 
         for text, row, col, obj_name in buttons:
