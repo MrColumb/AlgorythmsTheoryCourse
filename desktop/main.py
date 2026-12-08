@@ -288,7 +288,6 @@ class CalculatorWindow(QMainWindow):
     def _build_menu(self):
         """Верхняя панель меню: Файл → Экспорт / Выход."""
         menubar = self.menuBar()
-        menubar.setNativeMenuBar(False) 
         file_menu = menubar.addMenu("Файл")
 
         export_action = QAction("Экспорт истории в CSV…", self)
@@ -373,26 +372,35 @@ class CalculatorWindow(QMainWindow):
         grid.setContentsMargins(16, 16, 16, 16)
         grid.setSpacing(10)
 
+        # Раскладка:
+        # C  ⌫  pred  succ
+        # 1  2  3     +
+        # 4  5  6     -
+        # 7  8  9     *
+        # .  0  .     /
+        # Info  =  mod  .
         buttons = [
             ("C", 0, 0, "clearBtn"), ("⌫", 0, 1, "clearBtn"), ("pred", 0, 2, "opBtn"), ("succ", 0, 3, "opBtn"),
-            ("7", 1, 0, None), ("8", 1, 1, None), ("9", 1, 2, None), ("/", 1, 3, "opBtn"),
-            ("4", 2, 0, None), ("5", 2, 1, None), ("6", 2, 2, None), ("*", 2, 3, "opBtn"),
-            ("1", 3, 0, None), ("2", 3, 1, None), ("3", 3, 2, None), ("-", 3, 3, "opBtn"),
-            ("0", 4, 0, None), ("mod", 4, 1, "opBtn"), ("+", 4, 2, "opBtn"), ("^", 4, 3, "opBtn"),
-            ("Info", 5, 0, "opBtn"), ("=", 5, 1, "eqBtn"),
+            ("1", 1, 0, None), ("2", 1, 1, None), ("3", 1, 2, None), ("+", 1, 3, "opBtn"),
+            ("4", 2, 0, None), ("5", 2, 1, None), ("6", 2, 2, None), ("-", 2, 3, "opBtn"),
+            ("7", 3, 0, None), ("8", 3, 1, None), ("9", 3, 2, None), ("*", 3, 3, "opBtn"),
+            (None, 4, 0, None), ("0", 4, 1, None), (None, 4, 2, None), ("/", 4, 3, "opBtn"),
+            ("Info", 5, 0, "opBtn"), ("=", 5, 1, "eqBtn"), ("mod", 5, 2, "opBtn"), (None, 5, 3, None),
         ]
 
         for text, row, col, obj_name in buttons:
+            if text is None:
+                spacer = QWidget()
+                spacer.setMinimumHeight(48)
+                grid.addWidget(spacer, row, col)
+                continue
             btn = QPushButton(text)
             btn.setMinimumHeight(48)
             btn.setCursor(Qt.CursorShape.PointingHandCursor)
             if obj_name:
                 btn.setObjectName(obj_name)
             btn.clicked.connect(lambda checked, t=text: self.on_button(t))
-            if text == "=":
-                grid.addWidget(btn, row, col, 1, 3)
-            else:
-                grid.addWidget(btn, row, col)
+            grid.addWidget(btn, row, col)
 
         calc_layout.addWidget(btn_card)
 
