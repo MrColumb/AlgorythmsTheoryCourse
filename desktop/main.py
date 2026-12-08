@@ -457,13 +457,16 @@ n ≡ λf. λx. fⁿ(x)
             <li><b>Предшественник</b>: классическая конструкция через пару</li>
         </ul>
 
-        <h3>Лимиты программы</h3>
+                <h3>Лимиты программы</h3>
         <ul>
-            <li>Только неотрицательные целые числа</li>
+            <li>Только неотрицательные целые числа; ввод до 6 цифр</li>
             <li>Деление и <code>mod</code>: операнды ≤ 200</li>
-            <li>Степень <code>a^b</code> при a &gt; 1: показатель b ≤ 12</li>
-            <li>Рекомендуемый ввод ≤ 1000 (иначе Church-кодирование сильно замедляется)</li>
+            <li>Степень <code>a^b</code>: результат должен быть &lt; 10<sup>5</sup>
+                (например 2<sup>16</sup>=65536, 10<sup>4</sup>=10000; 10<sup>5</sup> — нельзя)</li>
+            <li>Числа порядка ~1000 и выше при вычислениях могут вызвать переполнение стека рекурсии</li>
+            <li>Превью Church для больших n показывается в компактном виде λf. λx. f<sup>n</sup>(x)</li>
         </ul>
+
 
         <p>Все вычисления выполняются через Church-числительные,
         затем результат преобразуется в обычное целое для отображения.</p>
@@ -486,6 +489,13 @@ n ≡ λf. λx. fⁿ(x)
                 self.display.setText(text)
                 self.just_evaluated = False
             else:
+                # ограничение длины ввода — иначе UI зависает на to_church при огромных n
+                if len(current) >= 6:
+                    self.info_label.setText(
+                        "Слишком длинное число (макс. 6 цифр). "
+                        + ChurchCalculator.limits_text()
+                    )
+                    return
                 self.display.setText(current + text)
             self._update_church_preview()
         elif text == "C":
@@ -658,7 +668,14 @@ n ≡ λf. λx. fⁿ(x)
             info = self.calc.get_info(n)
             self.church_label.setText(f"Church: {info['church_lambda']}")
         except Exception:
-            pass
+            try:
+                n = int(self.display.text())
+                if n == 0:
+                    self.church_label.setText("Church: λf. λx. x")
+                else:
+                    self.church_label.setText(f"Church: λf. λx. f^{n}(x)")
+            except Exception:
+                self.church_label.setText("Church: λf. λx. x")
 
     def _load_history(self):
         records = self.db.get_history(limit=100)

@@ -86,6 +86,10 @@
         waitingForSecond = false;
         justEvaluated = false;
       } else {
+        if (displayEl.textContent.length >= 6) {
+          statusEl.textContent = "Слишком длинное число (макс. 6 цифр).";
+          return;
+        }
         displayEl.textContent += key;
       }
       updateChurchPreview();
@@ -197,7 +201,7 @@
 
   function updateChurchPreview() {
     const n = parseInt(displayEl.textContent, 10);
-    if (isNaN(n) || n < 0 || n > 30) return;
+    if (isNaN(n) || n < 0) return;
     fetch(`/api/info/${n}`)
       .then((r) => r.json())
       .then((data) => {
